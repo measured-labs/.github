@@ -68,10 +68,11 @@
 | [cache-split-lab](https://github.com/measured-labs/cache-split-lab) | 캐시를 가진 서버를 같은 자원으로 두 대로 나누면 히트율과 지연은 어떻게 되나? | 완료 | 측정 실험 | 균등 접근에서는 라운드로빈 두 대가 히트율 50.01%p를 잃고 6.4배 느렸지만, 접근이 쏠리면 키 해시 분배 쪽이 100% 부하부터 p50 16에서 95ms로 늘었다. |
 | [spring-cache-lab](https://github.com/measured-labs/spring-cache-lab) | Caffeine, Redis, 2단 캐시는 캐시가 없을 때보다 얼마나 빠른가? | 완료 | 측정 실험 | p95가 캐시 없음 53.15ms에서 2단 캐시 2.06ms, Caffeine 3.11ms, Redis 4.95ms로 줄었다. |
 | [redis-atomicity-lab](https://github.com/measured-labs/redis-atomicity-lab) | 여러 서버가 Redis 값을 GET 후 SET 하면 갱신이 사라지나, Lua 스크립트로 막히나? | 학습 예정 | 측정 실험 | 해당 없음 |
+| [cache-stampede-lab](https://github.com/measured-labs/cache-stampede-lab) | 캐시가 만료되는 순간 요청이 DB로 몰리면 어떻게 막나? | 예정 | 측정 실험 | 해당 없음 |
 
 ## storage-labs: 스토리지와 DB 엔진
 
-트랜잭션, 인덱스, 페이지 I/O처럼 DB 내부가 왜 그렇게 동작하는지를 직접 만들고 재는 저장소 목록이다.
+트랜잭션, 인덱스, 페이지 I/O처럼 DB 내부가 왜 그렇게 동작하는지를 직접 만들고 재는 저장소와, 운영 중인 DB에서 생기는 문제(느린 조회, 연결 고갈, 한 대의 한계)를 재현해 재는 저장소 목록이다.
 
 | 저장소 | 묻는 것 | 상태 | 성격 | 핵심 결론 |
 |---|---|---|---|---|
@@ -79,6 +80,9 @@
 | [index-structure-lab](https://github.com/measured-labs/index-structure-lab) | 조회만 보면 해시가 빠른데 왜 DB 인덱스는 트리가 기본인가? | 예정 | 학습 실험 | 해당 없음 |
 | [acid-lab](https://github.com/measured-labs/acid-lab) | ACID를 인메모리 저장소, CSV, WAL로 직접 만들면 각 속성은 어떻게 깨지고 지켜지나? | 학습 예정 | 학습 실험 | 해당 없음 |
 | [db-engine-lab](https://github.com/measured-labs/db-engine-lab) | DB 엔진을 처음부터 만들면 저장, 인덱스, 트랜잭션, 복구가 어떻게 이어지나? | 학습 예정 | 학습 실험 | 해당 없음 |
+| [slow-query-lab](https://github.com/measured-labs/slow-query-lab) | 느린 조회를 무엇으로 알아차리고, 인덱스를 무엇을 보고 만들고 지우나? | 예정 | 측정 실험 | 해당 없음 |
+| [connection-pool-lab](https://github.com/measured-labs/connection-pool-lab) | 긴 조회가 쌓이면 DB 연결이 바닥나 상관없는 API까지 느려지나? 풀 크기와 타임아웃과 격리는 어떻게 정하나? | 예정 | 측정 실험 | 해당 없음 |
+| [db-scale-out-lab](https://github.com/measured-labs/db-scale-out-lab) | DB 한 대로 어디까지 되고, 읽기 복제본과 파티셔닝과 샤딩은 언제 고르나? | 예정 | 측정 실험 | 해당 없음 |
 
 ## network-labs: 네트워크와 프로토콜
 
@@ -93,6 +97,7 @@
 | [tcp-timewait-lab](https://github.com/measured-labs/tcp-timewait-lab) | Keep-Alive 없이 초당 500건을 보내면 TIME_WAIT 소켓 때문에 포트가 고갈되나? | 예정 | 측정 실험 | 해당 없음 |
 | [mtu-fragmentation-lab](https://github.com/measured-labs/mtu-fragmentation-lab) | 응답이 1,460바이트를 넘어 패킷이 둘로 나뉘면 지연이 달라지나? | 예정 | 측정 실험 | 해당 없음 |
 | [tls-handshake-lab](https://github.com/measured-labs/tls-handshake-lab) | TLS 1.2, 1.3, 0-RTT의 핸드셰이크 비용은 실제로 얼마나 다른가? | 예정 | 측정 실험 | 해당 없음 |
+| [partial-failure-detection-lab](https://github.com/measured-labs/partial-failure-detection-lab) | 특정 서버 사이의 요청만 실패하거나 느려질 때 무엇으로 알아차리고 어디가 문제인지 어떻게 가르나? | 예정 | 측정 실험 | 해당 없음 |
 
 ## orm-labs: ORM
 
